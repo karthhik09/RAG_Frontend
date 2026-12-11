@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+body {
+  background-color: #f3f4f6;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.doclens-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.doclens-markdown > :first-child {
+  margin-top: 0;
+}
+
+.doclens-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.doclens-markdown p {
+  margin: 0.6em 0;
+}
+
+.doclens-markdown-source p {
+  margin: 0.45em 0;
+}
+
+.doclens-markdown h1,
+.doclens-markdown h2,
+.doclens-markdown h3,
+.doclens-markdown h4 {
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.85em 0 0.35em;
+  color: #1D1D1F;
+}
+
+.doclens-markdown h1 { font-size: 1.15em; }
+.doclens-markdown h2 { font-size: 1.08em; }
+.doclens-markdown h3,
+.doclens-markdown h4 { font-size: 1.02em; }
+
+.doclens-markdown ul,
+.doclens-markdown ol {
+  margin: 0.5em 0;
+  padding-left: 1.45em;
+}
+
+.doclens-markdown ul {
+  list-style-type: disc;
+}
+
+.doclens-markdown ol {
+  list-style-type: decimal;
+}
+
+.doclens-markdown li {
+  margin: 0.25em 0;
+}
+
+.doclens-markdown li > p {
+  margin: 0;
+}
+
+.doclens-markdown li > p + p {
+  margin-top: 0.35em;
+}
+
+.doclens-markdown strong {
+  font-weight: 600;
+}
+
+.doclens-markdown blockquote {
+  border-left: 3px solid #D1D1D6;
+  padding-left: 0.75em;
+  margin: 0.55em 0;
+  color: #505055;
+}
+
+.doclens-markdown code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
+
+.doclens-markdown pre {
+  overflow-x: auto;
+  background-color: #F4F5F7;
+  border: 1px solid #E5E5EA;
+  border-radius: 8px;
+  padding: 0.75em 0.9em;
+  margin: 0.6em 0;
+  font-size: 0.88em;
+}
+
+.doclens-markdown pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+.doclens-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.6em 0;
+  font-size: 0.92em;
+  display: block;
+  overflow-x: auto;
+}
+
+.doclens-markdown th,
+.doclens-markdown td {
+  border: 1px solid #E5E5EA;
+  padding: 0.35em 0.6em;
+  text-align: left;
+}
+
+.doclens-markdown th {
+  background-color: #F4F5F7;
+  font-weight: 600;
+}
+
+.doclens-markdown a {
+  color: #007AFF;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.doclens-markdown .katex {
+  font-size: 1.08em;
+}
+
+.doclens-markdown-source .katex {
+  font-size: 1.04em;
+}
+
+.doclens-markdown .katex-display {
+  margin: 0.65em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.4em 0;
+}
+
+.doclens-markdown-source .katex-display {
+  margin: 0.45em 0;
+}
+
+.doclens-markdown .katex-display > .katex {
+  display: inline-block;
+  min-width: 100%;
+}
+
+.doclens-markdown .katex-display .katex-html:has(.katex-tag) {
+  padding-left: 2.75em;
+  padding-right: 2.75em;
+}

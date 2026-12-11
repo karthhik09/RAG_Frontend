@@ -1,0 +1,38 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+.vite
+coverage
+*.tsbuildinfo
+.eslintcache
+
+# Environment variables
+*.local
+.env
+.env.*
+.env.example
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+**/.DS_Store
+._*
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

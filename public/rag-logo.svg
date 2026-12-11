@@ -1,0 +1,40 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+  <defs>
+    <clipPath id="rag-lens-ring">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M210 54C123.844 54 54 123.844 54 210C54 296.156 123.844 366 210 366C296.156 366 366 296.156 366 210C366 123.844 296.156 54 210 54ZM210 104C151.458 104 104 151.458 104 210C104 268.542 151.458 316 210 316C268.542 316 316 268.542 316 210C316 151.458 268.542 104 210 104Z" />
+    </clipPath>
+    <clipPath id="rag-handle-clip">
+      <rect x="336" y="188" width="156" height="44" rx="22" />
+    </clipPath>
+  </defs>
+
+  <g transform="rotate(45 210 210)" clip-path="url(#rag-handle-clip)">
+    <rect x="330" y="186" width="170" height="24" fill="#275DF6" />
+    <rect x="330" y="210" width="170" height="24" fill="#1B44C8" />
+    <rect x="330" y="186" width="56" height="24" fill="#1537A1" />
+    <rect x="330" y="210" width="56" height="24" fill="#0B206E" />
+  </g>
+
+  <g clip-path="url(#rag-lens-ring)">
+    <circle cx="210" cy="210" r="160" fill="#2356EC" />
+    <path d="M175 54C95 110 88 235 165 298C205 330 255 325 290 295L260 375L45 375L45 45L175 54Z" fill="#0D247A" />
+    <path d="M152 292C202 338 282 335 342 262C358 242 366 215 366 190L375 375L152 375Z" fill="#0E87DF" />
+    <path d="M132 82C185 50 265 56 318 104C372 152 375 245 312 328C342 262 342 175 292 128C245 84 178 82 132 82Z" fill="#14C6E8" />
+  </g>
+
+  <circle cx="210" cy="210" r="106" fill="#FFFFFF" />
+
+  <g>
+    <path d="M140 166H152V252A20 20 0 0 0 172 272H196V284H172A32 32 0 0 1 140 252V166Z" fill="#2557EC" />
+    <rect x="152" y="154" width="12" height="12" fill="#5CA4F6" />
+    <path d="M152 166H164V252A10 10 0 0 0 174 262H196V272H172A20 20 0 0 1 152 252V166Z" fill="#153CA8" />
+    <rect x="164" y="144" width="12" height="10" fill="#63E2F8" />
+    <rect x="164" y="154" width="12" height="12" fill="#1385DF" />
+    <path d="M164 166H176V244A10 10 0 0 0 186 254H208V276L230 254H252A10 10 0 0 0 262 244V186H274V248A24 24 0 0 1 250 272H236L204 304A4.5 4.5 0 0 1 196 301V262H174A10 10 0 0 1 164 252V166Z" fill="#1177D6" />
+    <path d="M196 272H236L224 284H196V272Z" fill="#0F6EC5" />
+    <path d="M196 284H224L204 304A4.5 4.5 0 0 1 196 301V284Z" fill="#0D85C9" />
+    <path d="M176 132H234L286 184V252A32 32 0 0 1 254 284H224L236 272H250A24 24 0 0 0 274 248V186L232 144H176V132Z" fill="#15C6E8" />
+    <path d="M238 186H262V206L238 186Z" fill="#DCE8F7" />
+    <path d="M232 144L274 186H246A14 14 0 0 1 232 172V144Z" fill="#2052E8" />
+  </g>
+</svg>
