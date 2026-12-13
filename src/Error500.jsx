@@ -14,7 +14,7 @@ export default function Error500() {
   };
 
   return (
-    <main className="min-h-screen w-full bg-[#F5F5F7] font-sans flex flex-col items-center justify-center p-6 selection:bg-[#007AFF] selection:text-white">
+    <main className="relative min-h-screen min-h-dvh w-full bg-[#F5F5F7] font-sans flex flex-col items-center justify-center px-4 pt-20 pb-8 sm:p-6 selection:bg-[#007AFF] selection:text-white overflow-x-hidden">
       <style>{`
         @keyframes doc-pulse { 0%,100% { transform: scale(1) } 12% { transform: scale(.95) } 20% { transform: scale(1.02) } 28% { transform: scale(1) } }
         @keyframes chunk-flow {
@@ -48,8 +48,8 @@ export default function Error500() {
       <div className="w-full max-w-[540px] flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-700 px-4 sm:px-6">
         <h1 className="text-[52px] sm:text-[64px] md:text-[72px] font-bold text-[#F59E0B] leading-none tracking-tight mb-2 sm:mb-4">500</h1>
 
-        <div className="relative w-full max-w-[340px] sm:max-w-[400px] h-[160px] sm:h-[185px] mb-4 sm:mb-5 flex items-center justify-center select-none scale-[0.88] sm:scale-100 origin-center" aria-label="Document pipeline disconnected from server">
-          <div className="relative w-[368px] h-[150px] flex items-center">
+        <div className="relative w-full max-w-[340px] sm:max-w-[400px] h-[140px] sm:h-[185px] mb-4 sm:mb-5 flex items-center justify-center select-none" aria-label="Document pipeline disconnected from server">
+          <div className="relative w-[368px] h-[150px] shrink-0 flex items-center scale-[0.76] min-[400px]:scale-[0.85] sm:scale-100 origin-center">
             <div className="relative z-30 w-[58px] h-[74px] shrink-0 rounded-[9px] border-[1.5px] border-[#93C5FD] bg-gradient-to-b from-white to-[#F0F7FF] p-2.5 flex flex-col justify-between shadow-[0_6px_14px_rgba(0,122,255,.12)]" style={{ animation: 'doc-pulse 5.2s ease-in-out infinite' }}>
               <span className="w-fit rounded-[4px] bg-gradient-to-r from-[#FF3B30] to-[#FF2D55] px-1.5 py-0.5 text-[8px] font-extrabold tracking-wider text-white">PDF</span>
               <div className="space-y-1.5"><div className="h-[3px] rounded-full bg-[#CBD5E1]"/><div className="h-[3px] w-4/5 rounded-full bg-[#CBD5E1]"/><div className="h-[3px] w-3/5 rounded-full bg-[#007AFF]/75"/></div>

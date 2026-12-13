@@ -224,12 +224,12 @@ export default function Login() {
             </div>
 
             {notice.text && (
-              <div
+              <p
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700"
+                className="ml-1 text-xs sm:text-sm font-medium text-red-600"
               >
                 {notice.text}
-              </div>
+              </p>
             )}
 
             <button

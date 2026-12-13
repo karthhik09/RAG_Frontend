@@ -27,7 +27,7 @@ export default function Error404() {
   const MAX_RADIUS = 180;
 
   return (
-    <div className="min-h-screen w-full bg-[#F5F5F7] font-sans flex flex-col items-center justify-center p-6 selection:bg-[#007AFF] selection:text-white">
+    <div className="relative min-h-screen min-h-dvh w-full bg-[#F5F5F7] font-sans flex flex-col items-center justify-center px-4 pt-20 pb-8 sm:p-6 selection:bg-[#007AFF] selection:text-white overflow-x-hidden">
       <style>
         {`
           @keyframes radar-pulse {
@@ -60,8 +60,8 @@ export default function Error404() {
           404
         </h1>
 
-        <div className="relative w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] md:w-[320px] md:h-[320px] my-2 sm:my-4 flex items-center justify-center scale-90 sm:scale-100 origin-center">
-          <svg width="320" height="320" viewBox="0 0 300 300" className="absolute inset-0 overflow-visible">
+        <div className="relative w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] md:w-[320px] md:h-[320px] my-4 sm:my-5 flex items-center justify-center">
+          <svg viewBox="0 0 300 300" className="w-full h-full overflow-visible">
             <defs>
               <filter id="blue-glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="12" result="coloredBlur" />

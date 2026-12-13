@@ -1051,8 +1051,8 @@ export default function Chat() {
 
         <section ref={chatScrollRef} className="flex-1 min-h-0 flex flex-col pt-3 sm:pt-8 md:pt-9 px-3 md:px-4 lg:px-5 pb-4 md:pb-32 overflow-y-auto overflow-x-hidden">
           <div className="w-full min-w-0">
-            {error && <div role="alert" className="mb-5 bg-[#FFF0F0] border border-[#FF3B30]/20 rounded-xl p-4 text-[#D70015] text-[13px] font-medium">{error}</div>}
-            {(uploadError && !document) && <div role="alert" className="mb-5 bg-[#FFF0F0] border border-[#FF3B30]/20 rounded-xl p-4 text-[#D70015] text-[13px] font-medium">{uploadError}</div>}
+            {error && <p role="alert" className="mb-4 px-1 text-[13px] font-medium text-red-600">{error}</p>}
+            {(uploadError && !document) && <p role="alert" className="mb-4 px-1 text-[13px] font-medium text-red-600">{uploadError}</p>}
 
             {!document && !loadingMessages && <div className="w-full max-w-[520px] mx-auto flex flex-col items-center text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
               <h1 className="text-[26px] sm:text-[34px] md:text-[38px] font-bold tracking-tight text-[#007AFF] mb-1 sm:mb-2">{greeting}, {userName}</h1>
@@ -1099,7 +1099,7 @@ export default function Chat() {
                   <button type="button" onClick={dismissPendingUpload} aria-label="Dismiss upload" className="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-[#EAEAEB] flex items-center justify-center text-[#86868B] shrink-0">×</button>
                 </div>
                 {document.status === 'FAILED' ? (
-                  <div role="alert" className="mb-5 rounded-xl border border-[#FF3B30]/20 bg-[#FFF0F0] p-4 text-[13px] leading-5 text-[#B42318]">
+                  <div role="alert" className="mb-5 text-[13px] leading-5 text-red-600">
                     <p className="font-semibold">Upload failed</p>
                     <p className="mt-1 break-words">{uploadError || document.errorMessage || 'The server could not store or process this PDF. Please try again.'}</p>
                     <button type="button" onClick={() => { dismissPendingUpload(); requestAnimationFrame(() => fileInputRef.current?.click()); }} className="mt-3 font-semibold text-[#007AFF] hover:underline">Choose a file and retry</button>
@@ -1221,7 +1221,7 @@ export default function Chat() {
             <p id="delete-chat-description" className="mt-2 break-words text-[14px] leading-6 text-[#6E6E73]">
               “{sessionToDelete.documentName || 'Document chat'}” and its messages will be permanently deleted.
             </p>
-            {deleteSessionError && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">{deleteSessionError}</p>}
+            {deleteSessionError && <p role="alert" className="mt-4 text-[13px] font-medium text-red-600">{deleteSessionError}</p>}
             <div className="mt-6 flex justify-end gap-2.5">
               <button
                 type="button"

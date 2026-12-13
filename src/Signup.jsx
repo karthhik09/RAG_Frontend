@@ -206,7 +206,7 @@ export default function Signup() {
                             </div>
                             {errors.confirm && <p className="mt-1 text-xs text-red-600">{errors.confirm}</p>}
                         </div>
-                        {errors.server && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{errors.server}</p>}
+                        {errors.server && <p role="alert" className="ml-1 text-xs sm:text-sm font-medium text-red-600">{errors.server}</p>}
                         <button type="submit" disabled={isSubmitting} className="w-full bg-[#007AFF] hover:bg-[#0069D9] disabled:opacity-60 text-white rounded-full py-3.5 text-[15px] sm:text-[16px] font-semibold mt-1 active:scale-[0.98] transition-all duration-200 shadow-sm">{isSubmitting ? 'Creating account...' : 'Sign up'}</button>
                     </form>
                     <p className="mt-6 md:mt-8 text-[13px] sm:text-[14px] text-[#86868B] text-center font-medium">Already have an account? <Link to="/" className="text-[#007AFF] font-semibold hover:text-[#0056B3]">Sign in</Link></p>
