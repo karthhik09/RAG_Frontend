@@ -4,6 +4,7 @@ import { postAuth, formatDisplayName } from './api';
 import PasswordVisibilityButton from './PasswordVisibilityButton';
 import Footer from './Footer';
 import useAuthFormNavigation from './useAuthFormNavigation';
+import { getEmailError } from './validation';
 import logo from './assets/rag-logo.svg';
 
 function getPasswordError(value) {
@@ -12,13 +13,6 @@ function getPasswordError(value) {
     if (!/[A-Z]/.test(value)) return 'Password must contain at least one uppercase letter.';
     if (!/\d/.test(value)) return 'Password must contain at least one number.';
     if (!/[^A-Za-z0-9]/.test(value)) return 'Password must contain at least one special character.';
-    return '';
-}
-
-function getEmailError(value) {
-    const normalizedEmail = value.trim();
-    if (!normalizedEmail) return 'Email is required.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) return 'Please enter a valid email address.';
     return '';
 }
 

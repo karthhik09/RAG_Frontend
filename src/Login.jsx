@@ -4,12 +4,15 @@ import { postAuth, formatDisplayName } from './api';
 import PasswordVisibilityButton from './PasswordVisibilityButton';
 import Footer from './Footer';
 import useAuthFormNavigation from './useAuthFormNavigation';
+import { getEmailError } from './validation';
 import logo from './assets/rag-logo.svg';
 
 export default function Login() {
   const [notice, setNotice] = useState({ type: '', text: '' });
   const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
@@ -19,6 +22,13 @@ export default function Login() {
     e.preventDefault();
 
     if (isSubmitting) return;
+
+    const nextEmailError = getEmailError(email);
+    const nextPasswordError = password ? '' : 'Password is required.';
+    setEmailError(nextEmailError);
+    setPasswordError(nextPasswordError);
+
+    if (nextEmailError || nextPasswordError) return;
 
     setNotice({ type: '', text: '' });
     setIsSubmitting(true);
@@ -165,7 +175,7 @@ export default function Login() {
             </p>
           </div>
 
-          <form ref={formRef} onSubmit={handleSubmit} {...formProps} className="flex flex-col gap-4 sm:gap-6">
+          <form ref={formRef} onSubmit={handleSubmit} {...formProps} noValidate className="flex flex-col gap-4 sm:gap-6">
             <div className="flex flex-col">
               <label htmlFor="login-email" className="text-[14px] sm:text-[15px] font-semibold text-[#1D1D1F] mb-1.5 sm:mb-2.5 ml-1">Email</label>
               <input
@@ -174,7 +184,9 @@ export default function Login() {
                 required
                 value={email}
                 onChange={(e) => {
-                  setEmail(e.target.value);
+                  const value = e.target.value;
+                  setEmail(value);
+                  setEmailError(getEmailError(value));
                   setNotice({ type: '', text: '' });
                 }}
                 autoComplete="email"
@@ -183,6 +195,7 @@ export default function Login() {
                 placeholder="name@example.com"
                 className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 py-3 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] appearance-none max-md:scroll-mt-24 max-md:scroll-mb-40"
               />
+              {emailError && <p className="mt-1 text-xs text-red-600">{emailError}</p>}
             </div>
 
             <div className="flex flex-col relative">
@@ -196,7 +209,9 @@ export default function Login() {
                   autoComplete="current-password"
                   enterKeyHint="go"
                   onChange={(e) => {
-                    setPassword(e.target.value);
+                    const value = e.target.value;
+                    setPassword(value);
+                    if (passwordError && value) setPasswordError('');
                     setNotice({ type: '', text: '' });
                   }}
                   placeholder="Enter your password"
@@ -204,6 +219,7 @@ export default function Login() {
                 />
                 <PasswordVisibilityButton visible={showPassword} onToggle={() => setShowPassword((visible) => !visible)} className="absolute right-2 top-1/2 -translate-y-1/2" />
               </div>
+              {passwordError && <p className="mt-1 text-xs text-red-600">{passwordError}</p>}
             </div>
 
             {notice.text && (
