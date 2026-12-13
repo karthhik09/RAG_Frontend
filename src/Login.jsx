@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { postAuth, formatDisplayName } from './api';
+import { postAuth, formatDisplayName, clearStoredChatState } from './api';
 import PasswordVisibilityButton from './PasswordVisibilityButton';
 import Footer from './Footer';
 import useAuthFormNavigation from './useAuthFormNavigation';
@@ -39,6 +39,7 @@ export default function Login() {
       localStorage.setItem('email', user.email || email.trim().toLowerCase());
       localStorage.setItem('name', formatDisplayName(user.name) || '');
       localStorage.setItem('userId', String(user.id || ''));
+      clearStoredChatState();
       navigate('/chat', { replace: true });
     } catch (error) {
       setNotice({ type: 'error', text: error.message || 'Login failed. Please try again.' });

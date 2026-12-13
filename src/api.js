@@ -114,6 +114,27 @@ export async function apiRequest(path, options = {}) {
   return data;
 }
 
+export function clearStoredChatState() {
+  try {
+    localStorage.removeItem('doclens_active_document');
+    localStorage.removeItem('lastChattedSessionId');
+  } catch {
+    // Ignore storage access errors
+  }
+
+  try {
+    sessionStorage.removeItem('doclens_active_session_id');
+    for (let i = sessionStorage.length - 1; i >= 0; i -= 1) {
+      const key = sessionStorage.key(i);
+      if (key && key.startsWith('doclens_draft_')) {
+        sessionStorage.removeItem(key);
+      }
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
 export function formatDisplayName(value) {
   if (!value || typeof value !== 'string') return '';
   return value

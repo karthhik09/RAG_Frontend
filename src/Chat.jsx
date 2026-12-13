@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { useNavigate } from 'react-router-dom';
 import { apiRequest, formatDisplayName } from './api';
 import MarkdownMath from './MarkdownMath';
+import useMobileChatViewport from './useMobileChatViewport';
 import logo from './assets/rag-logo.svg';
 
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
@@ -536,6 +537,19 @@ export default function Chat() {
     }
   }, []);
 
+  const messagesCountRef = useRef(0);
+  useEffect(() => {
+    messagesCountRef.current = messages.length;
+  }, [messages.length]);
+
+  const handleMobileKeyboardOpen = useCallback(() => {
+    if (messagesCountRef.current > 0 && chatScrollRef.current) {
+      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+    }
+  }, []);
+
+  const mobileViewportStyle = useMobileChatViewport(handleMobileKeyboardOpen);
+
   useEffect(() => {
     if (messages.length > 0) {
       if (isInitialSessionLoadRef.current) {
@@ -615,6 +629,9 @@ export default function Chat() {
   const latestSources = [...messages].reverse().find((message) => message.sources?.length)?.sources || [];
 
   const handleCitationClick = (sources, citationNumber) => {
+    if (window.innerWidth < 768) {
+      chatInputRef.current?.blur();
+    }
     setCitationSources(sources);
     setHighlightedCitation((current) => ({
       number: citationNumber,
@@ -820,7 +837,10 @@ export default function Chat() {
   const progress = document?.status === 'INDEXED' ? 100 : 0;
 
   return (
-    <div className="h-screen supports-[height:100dvh]:h-[100dvh] w-full bg-white flex font-sans text-[#1D1D1F] selection:bg-[#007AFF] selection:text-white overflow-hidden">
+    <div
+      className="h-screen supports-[height:100dvh]:h-[100dvh] w-full bg-white flex font-sans text-[#1D1D1F] selection:bg-[#007AFF] selection:text-white overflow-hidden"
+      style={mobileViewportStyle}
+    >
       <style>{`
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -952,21 +972,28 @@ export default function Chat() {
         </div>
       </aside>
 
-      <main className="flex-1 flex flex-col relative h-full bg-white z-0 min-w-0">
-        <header className="h-14 flex items-center justify-between gap-3 px-3 sm:px-4 md:px-6 flex-shrink-0 w-full bg-white/95 backdrop-blur-md z-20 sticky top-0">
-          <div className="flex items-center gap-2 min-w-0">
+      <main className="flex-1 flex flex-col relative h-full bg-white z-0 min-w-0 overflow-x-hidden">
+        <header className="h-14 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 md:px-6 flex-shrink-0 w-full bg-white md:bg-white/90 md:backdrop-blur-xl border-b border-[#E5E5EA]/70 md:border-b-0 z-20 sticky top-0">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <div
               className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden shrink-0 flex items-center ${isSidebarOpen
                 ? 'w-0 opacity-0 -translate-x-3 pointer-events-none'
-                : 'w-[90px] opacity-100 translate-x-0 mr-1 sm:mr-2'
+                : 'w-[86px] sm:w-[90px] opacity-100 translate-x-0 sm:mr-2'
                 }`}
             >
               <button
                 type="button"
-                onMouseDown={(e) => e.preventDefault()}
+                onMouseDown={(e) => {
+                  if (window.innerWidth >= 768) e.preventDefault();
+                }}
                 onClick={() => {
+                  if (window.innerWidth < 768) {
+                    chatInputRef.current?.blur();
+                  }
                   setIsSidebarOpen(true);
-                  requestAnimationFrame(() => chatInputRef.current?.focus());
+                  if (window.innerWidth >= 768) {
+                    requestAnimationFrame(() => chatInputRef.current?.focus());
+                  }
                 }}
                 aria-label="Open chat history"
                 title="Open chat history"
@@ -980,9 +1007,9 @@ export default function Chat() {
               </button>
             </div>
             {document && document.status === 'INDEXED' && (
-              <div className="flex items-center gap-2 bg-[#F5F5F7] border border-[#E5E5EA] px-3.5 py-1.5 rounded-full min-w-0 max-w-[200px] sm:max-w-[320px] md:max-w-[420px] animate-in fade-in duration-300">
+              <div className="flex items-center gap-1.5 sm:gap-2 bg-[#F5F5F7] border border-[#E5E5EA] px-2.5 sm:px-3.5 py-1.5 rounded-full min-w-0 max-w-full sm:max-w-[320px] md:max-w-[420px] animate-in fade-in duration-300">
                 <div className="bg-[#FF3B30] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-sm shrink-0">PDF</div>
-                <span className="text-[13px] font-semibold text-[#1D1D1F] truncate" title={document.fileName}>{document.fileName}</span>
+                <span className="text-[12.5px] sm:text-[13px] font-semibold text-[#1D1D1F] truncate" title={document.fileName}>{document.fileName}</span>
               </div>
             )}
           </div>
@@ -996,10 +1023,17 @@ export default function Chat() {
               >
                 <button
                   type="button"
-                  onMouseDown={(e) => e.preventDefault()}
+                  onMouseDown={(e) => {
+                    if (window.innerWidth >= 768) e.preventDefault();
+                  }}
                   onClick={() => {
+                    if (window.innerWidth < 768) {
+                      chatInputRef.current?.blur();
+                    }
                     setIsSourcesOpen(true);
-                    requestAnimationFrame(() => chatInputRef.current?.focus());
+                    if (window.innerWidth >= 768) {
+                      requestAnimationFrame(() => chatInputRef.current?.focus());
+                    }
                   }}
                   aria-label="Open sources"
                   title="Open sources"
@@ -1015,16 +1049,16 @@ export default function Chat() {
           </div>
         </header>
 
-        <section ref={chatScrollRef} className="flex-1 flex flex-col pt-6 sm:pt-8 md:pt-9 px-2.5 sm:px-3 md:px-4 lg:px-5 pb-36 sm:pb-32 overflow-y-auto [contain:layout_style]">
-          <div className="w-full">
+        <section ref={chatScrollRef} className="flex-1 min-h-0 flex flex-col pt-3 sm:pt-8 md:pt-9 px-3 md:px-4 lg:px-5 pb-4 md:pb-32 overflow-y-auto overflow-x-hidden">
+          <div className="w-full min-w-0">
             {error && <div role="alert" className="mb-5 bg-[#FFF0F0] border border-[#FF3B30]/20 rounded-xl p-4 text-[#D70015] text-[13px] font-medium">{error}</div>}
             {(uploadError && !document) && <div role="alert" className="mb-5 bg-[#FFF0F0] border border-[#FF3B30]/20 rounded-xl p-4 text-[#D70015] text-[13px] font-medium">{uploadError}</div>}
 
             {!document && !loadingMessages && <div className="w-full max-w-[520px] mx-auto flex flex-col items-center text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <h1 className="text-[28px] sm:text-[34px] md:text-[38px] font-bold tracking-tight text-[#007AFF] mb-1.5 sm:mb-2">{greeting}, {userName}</h1>
-              <h2 className="text-[18px] sm:text-[20px] font-semibold text-[#1D1D1F] mb-1 sm:mb-2">Start with a document</h2>
-              <p className="text-[14px] sm:text-[15px] text-[#86868B] mb-5 sm:mb-8">Upload a file to ask questions and get answers based on its content.</p>
-              <button type="button" onClick={() => fileInputRef.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (event.dataTransfer.files?.length) handleFileChange({ target: { files: event.dataTransfer.files, value: '' } }); }} className="w-full py-6 sm:py-10 px-4 sm:px-6 rounded-[24px] border-2 border-dashed border-[#D1D1D6] hover:border-[#007AFF] bg-white hover:bg-[#F4F9FF] shadow-[0_2px_12px_rgba(0,0,0,0.02)] transition-all cursor-pointer flex flex-col items-center justify-center group mb-10 sm:mb-0">
+              <h1 className="text-[26px] sm:text-[34px] md:text-[38px] font-bold tracking-tight text-[#007AFF] mb-1 sm:mb-2">{greeting}, {userName}</h1>
+              <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#1D1D1F] mb-1 sm:mb-2">Start with a document</h2>
+              <p className="text-[13.5px] sm:text-[15px] text-[#86868B] mb-4 sm:mb-8">Upload a file to ask questions and get answers based on its content.</p>
+              <button type="button" onClick={() => fileInputRef.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (event.dataTransfer.files?.length) handleFileChange({ target: { files: event.dataTransfer.files, value: '' } }); }} className="w-full py-5 sm:py-10 px-4 sm:px-6 rounded-[24px] border-2 border-dashed border-[#D1D1D6] hover:border-[#007AFF] bg-white hover:bg-[#F4F9FF] shadow-[0_2px_12px_rgba(0,0,0,0.02)] transition-all cursor-pointer flex flex-col items-center justify-center group mb-2 sm:mb-0">
                 <div className="relative w-36 h-32 mb-3 flex justify-center items-end pointer-events-none select-none">
                   <div className="absolute inset-0 flex justify-center items-end">
                     <div className="absolute bottom-[56px] w-[64px] h-[14px] rounded-[50%] border-t-2 border-[#007AFF]/60 bg-gradient-to-b from-[#007AFF]/25 to-transparent z-10 animate-[bucket-seq_4s_ease-in-out_infinite] [will-change:transform,opacity]" />
@@ -1095,13 +1129,13 @@ export default function Chat() {
           </div>
         </section>
 
-        <form onSubmit={handleSendMessage} className="absolute bottom-0 left-0 right-0 px-2.5 sm:px-3 md:px-4 lg:px-5 pb-6 pt-4 bg-gradient-to-t from-white via-white to-white/0 pointer-events-none">
-          <div className="max-w-4xl w-full mx-auto pointer-events-auto">
-            <div onClick={() => chatInputRef.current?.focus()} className={`bg-white border-[1.5px] rounded-full p-1.5 flex items-center gap-3 transition-all duration-300 relative cursor-text ${document?.status !== 'INDEXED' ? 'border-[#D1D1D6] bg-[#F9F9FB] opacity-95' : 'border-[#007AFF]/40 shadow-[0_4px_20px_rgba(0,122,255,0.08)] focus-within:border-[#007AFF] focus-within:shadow-[0_4px_24px_rgba(0,122,255,0.15)]'}`}>
-              <div className="flex-1 flex items-center gap-3 pl-4">{document?.status !== 'INDEXED' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>}<input ref={chatInputRef} type="text" value={document?.status === 'INDEXED' ? query : ''} onChange={(event) => updateQuery(event.target.value)} placeholder={document?.status === 'INDEXED' ? (activeSession ? 'Ask a follow-up question…' : 'Ask anything about your document…') : 'Upload a document to start chatting'} disabled={document?.status !== 'INDEXED'} className={`w-full bg-transparent text-[15px] text-[#1D1D1F] placeholder:text-[#86868B] font-medium focus:outline-none py-2 ${document?.status !== 'INDEXED' ? 'cursor-not-allowed' : ''}`} /></div>
+        <form onSubmit={handleSendMessage} className="shrink-0 w-full px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E5E5EA]/70 md:border-t-0 md:absolute md:bottom-0 md:left-0 md:right-0 md:px-4 lg:px-5 md:pb-6 md:pt-4 md:bg-gradient-to-t md:from-white md:via-white md:to-white/0 md:pointer-events-none">
+          <div className="max-w-4xl w-full mx-auto pointer-events-auto min-w-0">
+            <div onClick={() => chatInputRef.current?.focus()} className={`bg-white border-[1.5px] rounded-full p-1.5 flex items-center gap-2 sm:gap-3 transition-[border-color,box-shadow] duration-200 relative cursor-text min-w-0 ${document?.status !== 'INDEXED' ? 'border-[#D1D1D6] bg-[#F9F9FB] opacity-95' : 'border-[#007AFF]/40 shadow-[0_4px_20px_rgba(0,122,255,0.08)] focus-within:border-[#007AFF] focus-within:shadow-[0_4px_24px_rgba(0,122,255,0.15)]'}`}>
+              <div className="flex-1 min-w-0 flex items-center gap-2.5 sm:gap-3 pl-3 sm:pl-4">{document?.status !== 'INDEXED' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>}<input ref={chatInputRef} type="text" value={document?.status === 'INDEXED' ? query : ''} onChange={(event) => updateQuery(event.target.value)} placeholder={document?.status === 'INDEXED' ? (activeSession ? 'Ask a follow-up question…' : 'Ask anything about your document…') : 'Upload a document to start chatting'} disabled={document?.status !== 'INDEXED'} className={`w-full min-w-0 bg-transparent text-[16px] md:text-[15px] text-[#1D1D1F] placeholder:text-[#86868B] font-medium focus:outline-none py-1.5 sm:py-2 ${document?.status !== 'INDEXED' ? 'cursor-not-allowed' : ''}`} /></div>
               <button type="submit" disabled={document?.status !== 'INDEXED' || !query.trim() || isSending} className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center transition-all duration-200 ${query.trim() && document?.status === 'INDEXED' ? 'bg-[#007AFF] text-white shadow-md hover:bg-[#0069D9]' : 'bg-[#EAEAEB] text-[#A1A1A6] cursor-not-allowed'}`}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="-translate-x-[1px] translate-y-[1px]"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg></button>
             </div>
-            <p className="text-center text-[12px] text-[#86868B] mt-3 tracking-tight">DocLens can make mistakes. Check the cited pages for anything important.</p>
+            <p className="text-center text-[11px] sm:text-[12px] leading-snug text-[#86868B] mt-2 sm:mt-3 px-2 tracking-tight">DocLens can make mistakes. Check the cited pages for anything important.</p>
           </div>
         </form>
       </main>
@@ -1117,8 +1151,8 @@ export default function Chat() {
             />
           )}
           <aside
-            className={`fixed inset-y-0 right-0 z-50 w-[min(90vw,340px)] flex flex-col flex-shrink-0 bg-[#F9F9FB] border-l border-[#D1D1D6] shadow-[-8px_0_30px_rgba(0,0,0,0.08)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[width,transform] transform-gpu overflow-hidden ${isSourcesOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
-              } md:relative md:inset-auto md:z-10 md:translate-x-0 ${isSourcesOpen
+            className={`fixed inset-y-0 right-0 z-50 w-[min(90vw,340px)] flex flex-col flex-shrink-0 bg-[#F9F9FB] border-l border-[#D1D1D6] shadow-[-8px_0_30px_rgba(0,0,0,0.08)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isSourcesOpen ? 'translate-x-0 visible' : 'translate-x-full max-md:invisible pointer-events-none'
+              } md:relative md:inset-auto md:z-10 md:translate-x-0 md:transition-all md:will-change-[width,transform] md:transform-gpu ${isSourcesOpen
                 ? 'md:w-[320px] lg:w-[340px] md:opacity-100'
                 : 'md:w-0 md:opacity-0 md:pointer-events-none md:border-l-0'
               }`}
