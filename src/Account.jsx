@@ -222,41 +222,41 @@ export default function Account() {
       <main className={`w-full mx-auto pb-24 px-5 sm:px-8 ${currentView === 'about' ? 'max-w-[1000px] pt-6 sm:pt-8' : 'max-w-4xl pt-6 sm:pt-8 lg:px-10'}`}>
         {currentView === 'main' && (
           <div className="animate-in fade-in slide-in-from-left-4 duration-300">
-            <h1 className="text-[34px] font-bold tracking-tight text-[#1D1D1F] mb-8">Account</h1>
+            <h1 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-[#1D1D1F] mb-5 sm:mb-8">Account</h1>
 
-            <div className="space-y-8">
-              <div className="bg-white border border-[#D1D1D6] rounded-[2.5rem] p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)] flex items-center gap-5">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#007AFF] to-[#34C759] flex items-center justify-center text-white font-bold text-[24px] shadow-sm flex-shrink-0">
+            <div className="space-y-5 sm:space-y-8">
+              <div className="bg-white border border-[#D1D1D6] rounded-[20px] sm:rounded-[2.5rem] p-4 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.12)] flex items-center gap-3.5 sm:gap-5">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#007AFF] to-[#34C759] flex items-center justify-center text-white font-bold text-[20px] sm:text-[24px] shadow-sm flex-shrink-0">
                   {userName.charAt(0).toUpperCase()}
                 </div>
-                <div>
-                  <h2 className="text-[20px] font-bold text-[#1D1D1F] tracking-tight">{userName}</h2>
-                  <p className="text-[15px] font-medium text-[#86868B] mt-0.5">{email || 'Email not available. Please log in again.'}</p>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-[17px] sm:text-[20px] font-bold text-[#1D1D1F] tracking-tight truncate">{userName}</h2>
+                  <p className="text-[13.5px] sm:text-[15px] font-medium text-[#86868B] mt-0.5 truncate">{email || 'Email not available. Please log in again.'}</p>
                 </div>
               </div>
 
               <div>
-                <h3 className="text-[13px] font-semibold text-[#86868B] uppercase tracking-wider mb-3 ml-4">Security</h3>
-                <div className="bg-white border border-[#D1D1D6] rounded-[2.5rem] shadow-[0_8px_24px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col">
+                <h3 className="text-[12px] sm:text-[13px] font-semibold text-[#86868B] uppercase tracking-wider mb-2.5 sm:mb-3 ml-3 sm:ml-4">Security</h3>
+                <div className="bg-white border border-[#D1D1D6] rounded-[20px] sm:rounded-[2.5rem] shadow-[0_8px_24px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col">
                   <button
                     type="button"
                     onClick={() => setCurrentView('password')}
-                    className="w-full flex items-center justify-between px-6 py-4 hover:bg-[#F9F9FB] focus:bg-[#F9F9FB] focus:outline-none transition-colors cursor-pointer active:bg-[#F5F5F7] group [-webkit-tap-highlight-color:transparent]"
+                    className="w-full flex items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 hover:bg-[#F9F9FB] focus:bg-[#F9F9FB] focus:outline-none transition-colors cursor-pointer active:bg-[#F5F5F7] group [-webkit-tap-highlight-color:transparent]"
                   >
-                    <span className="text-[16px] font-medium text-[#1D1D1F]">Change Password</span>
+                    <span className="text-[15.5px] sm:text-[16px] font-medium text-[#1D1D1F]">Change Password</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                   </button>
 
-                  <div className="h-[1px] bg-[#C7C7CC] mx-6"></div>
+                  <div className="h-[1px] bg-[#C7C7CC] mx-4 sm:mx-6"></div>
 
                   <button
                     type="button"
                     onClick={() => setCurrentView('delete')}
-                    className="w-full flex items-center justify-between px-6 py-4 hover:bg-[#F9F9FB] focus:bg-[#F9F9FB] focus:outline-none transition-colors cursor-pointer active:bg-[#F5F5F7] group [-webkit-tap-highlight-color:transparent]"
+                    className="w-full flex items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 hover:bg-[#F9F9FB] focus:bg-[#F9F9FB] focus:outline-none transition-colors cursor-pointer active:bg-[#F5F5F7] group [-webkit-tap-highlight-color:transparent]"
                   >
-                    <span className="text-[16px] font-medium text-[#1D1D1F]">Delete Account</span>
+                    <span className="text-[15.5px] sm:text-[16px] font-medium text-[#1D1D1F]">Delete Account</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -265,14 +265,14 @@ export default function Account() {
               </div>
 
               <div>
-                <h3 className="text-[13px] font-semibold text-[#86868B] uppercase tracking-wider mb-3 ml-4">About</h3>
-                <div className="bg-white border border-[#D1D1D6] rounded-[2.5rem] shadow-[0_8px_24px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col">
+                <h3 className="text-[12px] sm:text-[13px] font-semibold text-[#86868B] uppercase tracking-wider mb-2.5 sm:mb-3 ml-3 sm:ml-4">About</h3>
+                <div className="bg-white border border-[#D1D1D6] rounded-[20px] sm:rounded-[2.5rem] shadow-[0_8px_24px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col">
                   <button
                     type="button"
                     onClick={() => setCurrentView('about')}
-                    className="w-full flex items-center justify-between px-6 py-4 hover:bg-[#F9F9FB] focus:bg-[#F9F9FB] focus:outline-none transition-colors cursor-pointer active:bg-[#F5F5F7] group text-left [-webkit-tap-highlight-color:transparent]"
+                    className="w-full flex items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 hover:bg-[#F9F9FB] focus:bg-[#F9F9FB] focus:outline-none transition-colors cursor-pointer active:bg-[#F5F5F7] group text-left [-webkit-tap-highlight-color:transparent]"
                   >
-                    <span className="text-[16px] font-medium text-[#1D1D1F]">About DocLens</span>
+                    <span className="text-[15.5px] sm:text-[16px] font-medium text-[#1D1D1F]">About DocLens</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -306,14 +306,14 @@ export default function Account() {
               Back to Account
             </button>
 
-            <h1 className="text-[34px] font-bold tracking-tight text-[#1D1D1F] mb-8">Password</h1>
+            <h1 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-[#1D1D1F] mb-5 sm:mb-8">Password</h1>
 
             <form ref={formRef} onSubmit={handlePasswordChange} {...formProps} noValidate>
-              <h3 className="text-[13px] font-semibold text-[#86868B] uppercase tracking-wider mb-2.5 ml-4">Change Password</h3>
+              <h3 className="text-[12px] sm:text-[13px] font-semibold text-[#86868B] uppercase tracking-wider mb-2 sm:mb-2.5 ml-3 sm:ml-4">Change Password</h3>
 
               <div className="bg-white border border-[#D1D1D6] rounded-[20px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
-                <div className="flex items-center justify-between px-5 py-4 border-b border-[#C7C7CC] bg-white group focus-within:bg-[#F9F9FB] transition-colors">
-                  <label htmlFor="current-password" className="text-[16px] text-[#1D1D1F] font-medium whitespace-nowrap">Current</label>
+                <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4 border-b border-[#C7C7CC] bg-white group focus-within:bg-[#F9F9FB] transition-colors">
+                  <label htmlFor="current-password" className="text-[15px] sm:text-[16px] text-[#1D1D1F] font-medium whitespace-nowrap">Current</label>
                   <div className="ml-4 flex min-w-0 flex-1 items-center">
                     <input
                       id="current-password"
@@ -342,8 +342,8 @@ export default function Account() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between px-5 py-4 border-b border-[#C7C7CC] bg-white group focus-within:bg-[#F9F9FB] transition-colors">
-                  <label htmlFor="new-password" className="text-[16px] text-[#1D1D1F] font-medium whitespace-nowrap">New</label>
+                <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4 border-b border-[#C7C7CC] bg-white group focus-within:bg-[#F9F9FB] transition-colors">
+                  <label htmlFor="new-password" className="text-[15px] sm:text-[16px] text-[#1D1D1F] font-medium whitespace-nowrap">New</label>
                   <div className="ml-4 flex min-w-0 flex-1 items-center">
                     <input
                       id="new-password"
@@ -372,8 +372,8 @@ export default function Account() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between px-5 py-4 bg-white group focus-within:bg-[#F9F9FB] transition-colors">
-                  <label htmlFor="confirm-new-password" className="text-[16px] text-[#1D1D1F] font-medium whitespace-nowrap">Confirm</label>
+                <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4 bg-white group focus-within:bg-[#F9F9FB] transition-colors">
+                  <label htmlFor="confirm-new-password" className="text-[15px] sm:text-[16px] text-[#1D1D1F] font-medium whitespace-nowrap">Confirm</label>
                   <div className="ml-4 flex min-w-0 flex-1 items-center">
                     <input
                       id="confirm-new-password"
@@ -411,9 +411,9 @@ export default function Account() {
               )}
 
               {errors.server && (
-                <div role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+                <p role="alert" className="mt-3 ml-1 text-sm font-medium text-red-600">
                   {errors.server}
-                </div>
+                </p>
               )}
 
               {successMessage && (
@@ -452,9 +452,9 @@ export default function Account() {
               Back to Account
             </button>
 
-            <h1 className="text-[34px] font-bold tracking-tight text-[#1D1D1F] mb-6">Delete Account</h1>
+            <h1 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-[#1D1D1F] mb-5 sm:mb-6">Delete Account</h1>
 
-            <div className="bg-white border border-[#D1D1D6] rounded-[2rem] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-6">
+            <div className="bg-white border border-[#D1D1D6] rounded-[20px] sm:rounded-[2rem] p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-5 sm:space-y-6">
               <div className="text-[15px] text-[#505055] leading-relaxed font-medium px-1 space-y-3">
                 <p>When you delete your account the following will be deleted from our database and server:</p>
                 <ul className="list-disc pl-5 space-y-1.5 text-[#1D1D1F] marker:text-[#FF3B30]">
@@ -554,7 +554,7 @@ export default function Account() {
               />
             </div>
 
-            {deleteError && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{deleteError}</p>}
+            {deleteError && <p role="alert" className="mb-4 ml-1 text-sm font-medium text-red-600">{deleteError}</p>}
 
             <div className="flex flex-col gap-3">
               <button
