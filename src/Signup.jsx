@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { postAuth, formatDisplayName } from './api';
 import PasswordVisibilityButton from './PasswordVisibilityButton';
 import Footer from './Footer';
+import useAuthFormNavigation from './useAuthFormNavigation';
 import logo from './assets/rag-logo.svg';
 
 function getPasswordError(value) {
@@ -37,6 +38,7 @@ export default function Signup() {
         server: ''
     });
     const [confirmPassword, setConfirmPassword] = useState('');
+    const { formRef, shouldAutoFocus, containerStyle, formProps } = useAuthFormNavigation();
 
     const handleSignup = async (e) => {
         e.preventDefault();
@@ -93,7 +95,10 @@ export default function Signup() {
     }
 
     return (
-        <main className="relative min-h-screen w-full flex flex-col items-center justify-between bg-[#E8E8ED] font-sans selection:bg-[#007AFF] selection:text-white p-3 sm:p-6 md:p-8 pt-16 sm:pt-20 md:pt-8 pb-3 sm:pb-6">
+        <main
+            className="relative min-h-screen min-h-dvh w-full flex flex-col items-center justify-between bg-[#E8E8ED] font-sans selection:bg-[#007AFF] selection:text-white p-3 sm:p-6 md:p-8 pt-16 sm:pt-20 md:pt-8 pb-3 sm:pb-6"
+            style={containerStyle}
+        >
             <Link to="/about" className="absolute right-4 top-4 sm:right-6 sm:top-6 z-20 h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] text-[13.5px] sm:text-[14px] font-semibold text-white shadow-[0_2px_8px_rgba(0,122,255,.22)] transition hover:bg-[#0069D9] active:scale-[.98] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
                 About Us
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sm:w-[15px] sm:h-[15px]"><path d="m9 18 6-6-6-6" /></svg>
@@ -179,21 +184,21 @@ export default function Signup() {
                         <h1 className="text-[24px] sm:text-[28px] font-semibold text-[#1D1D1F] tracking-tight mb-1.5 sm:mb-2">Create an account</h1>
                         <p className="text-[14px] sm:text-[15px] text-[#86868B]">Join us to start chatting with your documents.</p>
                     </div>
-                    <form onSubmit={handleSignup} noValidate className="flex flex-col gap-3.5 sm:gap-5">
+                    <form ref={formRef} onSubmit={handleSignup} {...formProps} noValidate className="flex flex-col gap-3.5 sm:gap-5">
                         <div className="flex flex-col">
                             <label htmlFor="signup-username" className="text-[14px] sm:text-[15px] font-semibold text-[#1D1D1F] mb-1 sm:mb-2 ml-1">Username</label>
-                            <input id="signup-username" type="text" placeholder="Enter a username" value={username} onChange={(e) => { const value = e.target.value; setUsername(value); setErrors((previous) => ({ ...previous, username: value.trim() ? '' : 'Username is required.', server: '' })); }} autoComplete="username" autoFocus className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B]" />
+                            <input id="signup-username" type="text" placeholder="Enter a username" value={username} onChange={(e) => { const value = e.target.value; setUsername(value); setErrors((previous) => ({ ...previous, username: value.trim() ? '' : 'Username is required.', server: '' })); }} autoComplete="username" autoFocus={shouldAutoFocus} enterKeyHint="next" className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] max-md:scroll-mt-24 max-md:scroll-mb-40" />
                             {errors.username && <p className="mt-1 text-xs text-red-600">{errors.username}</p>}
                         </div>
                         <div className="flex flex-col">
                             <label htmlFor="signup-email" className="text-[14px] sm:text-[15px] font-semibold text-[#1D1D1F] mb-1 sm:mb-2 ml-1">Email</label>
-                            <input id="signup-email" type="email" placeholder="name@example.com" value={email} onChange={(e) => { const value = e.target.value; setEmail(value); setErrors((previous) => ({ ...previous, email: getEmailError(value), server: '' })); }} className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B]" />
+                            <input id="signup-email" type="email" placeholder="name@example.com" value={email} onChange={(e) => { const value = e.target.value; setEmail(value); setErrors((previous) => ({ ...previous, email: getEmailError(value), server: '' })); }} autoComplete="email" enterKeyHint="next" className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] max-md:scroll-mt-24 max-md:scroll-mb-40" />
                             {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
                         </div>
                         <div className="flex flex-col">
                             <label htmlFor="signup-password" className="text-[14px] sm:text-[15px] font-semibold text-[#1D1D1F] mb-1 sm:mb-2 ml-1">Password</label>
                             <div className="relative">
-                                <input id="signup-password" type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e) => { const value = e.target.value; setPassword(value); setErrors((previous) => ({ ...previous, password: getPasswordError(value), confirm: confirmPassword && confirmPassword !== value ? 'Passwords do not match.' : '', server: '' })); }} className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 pr-12 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B]" />
+                                <input id="signup-password" type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e) => { const value = e.target.value; setPassword(value); setErrors((previous) => ({ ...previous, password: getPasswordError(value), confirm: confirmPassword && confirmPassword !== value ? 'Passwords do not match.' : '', server: '' })); }} autoComplete="new-password" enterKeyHint="next" className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 pr-12 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] max-md:scroll-mt-24 max-md:scroll-mb-40" />
                                 <PasswordVisibilityButton visible={showPassword} onToggle={() => setShowPassword((visible) => !visible)} className="absolute right-2 top-1/2 -translate-y-1/2" />
                             </div>
                             {errors.password && <p className="mt-1 text-xs text-red-600">{errors.password}</p>}
@@ -201,7 +206,7 @@ export default function Signup() {
                         <div className="flex flex-col">
                             <label htmlFor="signup-confirm-password" className="text-[14px] sm:text-[15px] font-semibold text-[#1D1D1F] mb-1 sm:mb-2 ml-1">Confirm Password</label>
                             <div className="relative">
-                                <input id="signup-confirm-password" type={showConfirmPassword ? 'text' : 'password'} placeholder="Re-enter your password" value={confirmPassword} onChange={(e) => { const value = e.target.value; setConfirmPassword(value); setErrors((previous) => ({ ...previous, confirm: value && value !== password ? 'Passwords do not match.' : '', server: '' })); }} className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 pr-12 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B]" />
+                                <input id="signup-confirm-password" type={showConfirmPassword ? 'text' : 'password'} placeholder="Re-enter your password" value={confirmPassword} onChange={(e) => { const value = e.target.value; setConfirmPassword(value); setErrors((previous) => ({ ...previous, confirm: value && value !== password ? 'Passwords do not match.' : '', server: '' })); }} autoComplete="new-password" enterKeyHint="go" className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 pr-12 py-2.5 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] max-md:scroll-mt-24 max-md:scroll-mb-40" />
                                 <PasswordVisibilityButton visible={showConfirmPassword} onToggle={() => setShowConfirmPassword((visible) => !visible)} className="absolute right-2 top-1/2 -translate-y-1/2" />
                             </div>
                             {errors.confirm && <p className="mt-1 text-xs text-red-600">{errors.confirm}</p>}

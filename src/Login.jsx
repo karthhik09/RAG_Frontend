@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { postAuth, formatDisplayName } from './api';
 import PasswordVisibilityButton from './PasswordVisibilityButton';
 import Footer from './Footer';
+import useAuthFormNavigation from './useAuthFormNavigation';
 import logo from './assets/rag-logo.svg';
 
 export default function Login() {
@@ -12,6 +13,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
+  const { formRef, shouldAutoFocus, containerStyle, formProps } = useAuthFormNavigation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -36,7 +38,10 @@ export default function Login() {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-between bg-[#E8E8ED] font-sans selection:bg-[#007AFF] selection:text-white p-3 sm:p-6 md:p-8 pt-16 sm:pt-20 md:pt-8 pb-3 sm:pb-6">
+    <div
+      className="relative min-h-screen min-h-dvh w-full flex flex-col items-center justify-between bg-[#E8E8ED] font-sans selection:bg-[#007AFF] selection:text-white p-3 sm:p-6 md:p-8 pt-16 sm:pt-20 md:pt-8 pb-3 sm:pb-6"
+      style={containerStyle}
+    >
       <Link to="/about" className="absolute right-4 top-4 sm:right-6 sm:top-6 z-20 h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] text-[13.5px] sm:text-[14px] font-semibold text-white shadow-[0_2px_8px_rgba(0,122,255,.22)] transition hover:bg-[#0069D9] active:scale-[.98] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
         About Us
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="sm:w-[15px] sm:h-[15px]"><path d="m9 18 6-6-6-6" /></svg>
@@ -160,7 +165,7 @@ export default function Login() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-6">
+          <form ref={formRef} onSubmit={handleSubmit} {...formProps} className="flex flex-col gap-4 sm:gap-6">
             <div className="flex flex-col">
               <label htmlFor="login-email" className="text-[14px] sm:text-[15px] font-semibold text-[#1D1D1F] mb-1.5 sm:mb-2.5 ml-1">Email</label>
               <input
@@ -173,9 +178,10 @@ export default function Login() {
                   setNotice({ type: '', text: '' });
                 }}
                 autoComplete="email"
-                autoFocus
+                autoFocus={shouldAutoFocus}
+                enterKeyHint="next"
                 placeholder="name@example.com"
-                className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 py-3 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] appearance-none"
+                className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 py-3 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] appearance-none max-md:scroll-mt-24 max-md:scroll-mb-40"
               />
             </div>
 
@@ -188,12 +194,13 @@ export default function Login() {
                   required
                   value={password}
                   autoComplete="current-password"
+                  enterKeyHint="go"
                   onChange={(e) => {
                     setPassword(e.target.value);
                     setNotice({ type: '', text: '' });
                   }}
                   placeholder="Enter your password"
-                  className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 pr-12 py-3 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] appearance-none"
+                  className="w-full bg-[#F5F5F7] text-[#1D1D1F] px-4 pr-12 py-3 sm:py-3.5 rounded-xl border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/10 focus:outline-none transition-all duration-200 text-[16px] placeholder:text-[#86868B] appearance-none max-md:scroll-mt-24 max-md:scroll-mb-40"
                 />
                 <PasswordVisibilityButton visible={showPassword} onToggle={() => setShowPassword((visible) => !visible)} className="absolute right-2 top-1/2 -translate-y-1/2" />
               </div>
