@@ -68,7 +68,7 @@ export async function postAuth(endpoint, payload) {
 }
 
 export async function apiRequest(path, options = {}) {
-  const { headers = {}, ...fetchOptions } = options;
+  const { headers = {}, skipHttpErrorRouting = false, ...fetchOptions } = options;
   const requestHeaders = new Headers(headers);
   const token = localStorage.getItem('token');
 
@@ -105,7 +105,9 @@ export async function apiRequest(path, options = {}) {
   }
 
   if (!response.ok) {
-    routeForHttpError(response.status);
+    if (!skipHttpErrorRouting) {
+      routeForHttpError(response.status);
+    }
     const error = new Error(getRequestErrorMessage(response, data));
     error.status = response.status;
     throw error;

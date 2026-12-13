@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest, formatDisplayName } from './api';
 import PasswordVisibilityButton from './PasswordVisibilityButton';
+import useAuthFormNavigation from './useAuthFormNavigation';
 import logo from './assets/rag-logo.svg';
 import { AboutSections } from './About';
 import Footer from './Footer';
@@ -45,6 +46,7 @@ export default function Account() {
   });
 
   const navigate = useNavigate();
+  const { formRef, containerStyle, formProps } = useAuthFormNavigation();
 
   useEffect(() => {
     if (currentView === 'about') {
@@ -128,6 +130,7 @@ export default function Account() {
     try {
       await apiRequest('/users/change-password', {
         method: 'PATCH',
+        skipHttpErrorRouting: true,
         body: JSON.stringify({
           currentPassword,
           newPassword
@@ -140,9 +143,23 @@ export default function Account() {
       setErrors({ currentPassword: '', newPassword: '', confirmNewPassword: '', server: '' });
       setSuccessMessage('Password updated successfully.');
     } catch (error) {
+      const serverMessage = error.message || '';
+      const isWrongCurrentPassword =
+        error.status === 401 ||
+        error.status === 400 ||
+        error.status === 403 ||
+        error.status === 422 ||
+        /current password|does not match|incorrect|invalid password/i.test(serverMessage);
+      const message = isWrongCurrentPassword
+        ? 'Current password is not correct.'
+        : (serverMessage && !serverMessage.startsWith('Request failed')
+          ? serverMessage
+          : 'Could not reach the server. Please try again.');
+
       setErrors({
         ...nextErrors,
-        server: error.message || 'Could not reach the server. Please try again.'
+        currentPassword: isWrongCurrentPassword ? message : '',
+        server: isWrongCurrentPassword ? '' : message
       });
     } finally {
       setIsSubmitting(false);
@@ -181,7 +198,10 @@ export default function Account() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[#F5F5F7] font-sans text-[#1D1D1F] selection:bg-[#007AFF] selection:text-white relative">
+    <div
+      className="min-h-screen w-full flex flex-col bg-[#F5F5F7] font-sans text-[#1D1D1F] selection:bg-[#007AFF] selection:text-white relative"
+      style={containerStyle}
+    >
       <header className="w-full flex items-center justify-between px-6 pt-6 pb-2 bg-[#F5F5F7] sticky top-0 z-10">
         <div className="flex items-center">
           <img src={logo} alt="DocLens logo" className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 object-contain -mr-1" />
@@ -288,7 +308,7 @@ export default function Account() {
 
             <h1 className="text-[34px] font-bold tracking-tight text-[#1D1D1F] mb-8">Password</h1>
 
-            <div>
+            <form ref={formRef} onSubmit={handlePasswordChange} {...formProps} noValidate>
               <h3 className="text-[13px] font-semibold text-[#86868B] uppercase tracking-wider mb-2.5 ml-4">Change Password</h3>
 
               <div className="bg-white border border-[#D1D1D6] rounded-[20px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
@@ -300,6 +320,7 @@ export default function Account() {
                       type={showCurrentPassword ? 'text' : 'password'}
                       placeholder="Required"
                       autoComplete="current-password"
+                      enterKeyHint="next"
                       value={currentPassword}
                       onChange={(event) => {
                         const value = event.target.value;
@@ -307,9 +328,11 @@ export default function Account() {
                         setErrors((previous) => ({
                           ...previous,
                           currentPassword: '',
-                          newPassword: newPassword && value === newPassword
-                            ? 'New password must be different from your current password.'
-                            : getPasswordError(newPassword),
+                          newPassword: !newPassword
+                            ? ''
+                            : value === newPassword
+                              ? 'New password must be different from your current password.'
+                              : getPasswordError(newPassword),
                           server: ''
                         }));
                       }}
@@ -327,6 +350,7 @@ export default function Account() {
                       type={showNewPassword ? 'text' : 'password'}
                       placeholder="Required"
                       autoComplete="new-password"
+                      enterKeyHint="next"
                       value={newPassword}
                       onChange={(event) => {
                         const value = event.target.value;
@@ -356,6 +380,7 @@ export default function Account() {
                       type={showConfirmNewPassword ? 'text' : 'password'}
                       placeholder="Re-enter"
                       autoComplete="new-password"
+                      enterKeyHint="go"
                       value={confirmNewPassword}
                       onChange={(event) => {
                         const value = event.target.value;
@@ -399,15 +424,14 @@ export default function Account() {
 
               <div className="mt-6">
                 <button
-                  type="button"
-                  onClick={handlePasswordChange}
+                  type="submit"
                   disabled={isSubmitting}
                   className="w-full bg-[#007AFF] hover:bg-[#0069D9] text-white rounded-full py-3.5 text-[16px] font-semibold shadow-sm active:scale-[0.98] transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting ? 'Updating password…' : 'Update password'}
                 </button>
               </div>
-            </div>
+            </form>
           </div>
         )}
 
