@@ -73,7 +73,7 @@ export function AboutSections() {
         <h1 className="text-[34px] sm:text-[46px] md:text-[50px] font-bold leading-[1.1] tracking-[-.035em]">
           A simpler way to work with your documents.
         </h1>
-        <p className="mt-3.5 sm:mt-4 max-w-[700px] text-[16.5px] sm:text-[18px] leading-[1.55] text-[#6E6E73]">
+        <p className="mt-3.5 sm:mt-4 max-w-[700px] text-justify text-[16.5px] sm:text-[18px] leading-[1.55] text-[#6E6E73]">
           DocLens is a document grounded Retrieval Augmented Generation (RAG) platform built from the ground up. It answers questions using your uploaded documents and cites the exact pages, so you can check where each answer comes from.
         </p>
       </section>
@@ -104,7 +104,7 @@ export function AboutSections() {
                   <p className="mt-0.5 text-[14px] font-medium text-[#6E6E73]">{developer.role}</p>
                 </div>
               </div>
-              <p className="flex-1 text-[15px] leading-7 text-[#424245] mb-4 sm:mb-5">{developer.bio}</p>
+              <p className="flex-1 text-justify text-[15px] leading-7 text-[#424245] mb-4 sm:mb-5">{developer.bio}</p>
               <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-[#E5E5EA] pt-4">
                 <a href={developer.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[13px] font-medium text-[#505055] transition hover:text-[#007AFF]">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.06 1.15a10.6 10.6 0 0 1 5.57 0c2.12-1.45 3.06-1.15 3.06-1.15.61 1.55.23 2.7.11 2.98.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.52.4.35.76 1.03.76 2.08V22c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z" /></svg>
